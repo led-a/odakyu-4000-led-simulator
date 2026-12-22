@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+    <head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>小田急4000形LEDシミュレータ</title>
+	<link rel="stylesheet" href="style.css">
+    </head>
+
+    <body>
+
+
+    	<header id="tittle">
+        	<h1 class="scroll-fade-title">小田急4000形LEDシミュレータ</h1>
+    	</header>
+
+		<div id="simulator">
+			<div class="container">
+				<aside id="sidebar">
+					<div id="setTime">
+						<div id="jaTime" class="timeSetting" hidden>
+							<span>日本語:</span>
+							<div class="numberInput">
+								<button type="button" class="minus">−</button>
+								<input type="number" value="3" min="0.1" step="0.1">
+								<button type="button" class="plus">＋</button>
+							</div>
+							<span>秒</span>
+						</div>
+						<div id="enTime" class="timeSetting" hidden>
+							<span>英語:</span>
+							<div class="numberInput">
+								<button type="button" class="minus">−</button>
+								<input type="number" value="2" min="0.1" step="0.1">
+								<button type="button" class="plus">＋</button>
+							</div>
+							<span>秒</span>
+						</div>
+						<div id="infoTime" class="timeSetting" hidden>
+							<span>案内:</span>
+							<div class="numberInput">
+								<button type="button" class="minus">−</button>
+								<input type="number" value="2" min="0.1" step="0.1">
+								<button type="button" class="plus">＋</button>
+							</div>
+							<span>秒</span>
+						</div>
+						<div id="carNumberTime" class="timeSetting" hidden>
+							<span>号車:</span>
+							<div class="numberInput">
+								<button type="button" class="minus">−</button>
+								<input type="number" value="2" min="0.1" step="0.1">
+								<button type="button" class="plus">＋</button>
+							</div>
+							<span>秒</span>
+						</div>
+					</div>
+					
+					<div id="buttonGroup">
+						<div id="typeGroup">
+							<label id="type" class="displayLabel">種別:なし</label>
+							<div id="typeButtons" class="buttonGroup"></div>
+						</div>
+						<div id="destinationGroup">
+							<label id="destination" class="displayLabel">行先:なし</label>
+							<div id="destinationButtons" class="buttonGroup"></div>
+						</div>
+						<div id="informationGroup">
+							<label id="information" class="displayLabel">案内:なし</label>
+							<div id="informationButtons" class="buttonGroup"></div>
+						</div>
+						<div id="information2Group">
+							<label id="information2" class="displayLabel">案内2:なし</label>
+							<div id="information2Buttons" class="buttonGroup"></div>
+						</div>
+						<div id="lineGroup">
+							<label id="line" class="displayLabel">路線名:なし</label>
+							<div id="lineButtons" class="buttonGroup"></div>
+						</div>
+						<div id="nextModeGroup">
+							<label id="nextMode" class="displayLabel">次駅:なし</label>
+							<div id="nextModeButtons" class="buttonGroup"></div>
+						</div>
+						<div id="carNumberGroup">
+							<label id="carNumber" class="displayLabel">号車:なし</label>
+							<div id="carNumberButtons" class="buttonGroup"></div>
+						</div>
+						<div id="cursorLabel"></div>
+						<div id="cursorLabel2"></div>
+						<div id="cursorLabel3"></div>
+					</div>
+
+					<div id="verticalSlide">
+						<button id="displayVerticalSlideBtn">縦スライド設定を表示する</button>
+						<div id="verticalSlideCheckbox" hidden>
+							<label id="verticalSlideLabel1">
+								<input type="checkbox" id="verticalSlideCheck" checked> 画面切替時に縦スライドする
+							</label>
+							<label id="verticalSlideLabel2">
+								<input type="checkbox" id="verticalSlideCheck2" checked> 画面切替時に縦スライドする（2）
+							</label>
+							<label id="choppyScrollLabel">
+								<input type="checkbox" id="choppyScrollCheck"> スクロールをカクカクさせる
+							</label>
+						</div>
+					</div>
+					<div id="animation" hidden>
+						<label>
+							<input type="checkbox" id="animationCheck">
+							NEXアニメーションを表示
+						</label>
+					</div>
+					<div id="ledAgingGroup">
+						<label id="ledAgingLabel" hidden>
+							<input type="checkbox" id="ledAgingCheck"> LEDを劣化させる
+						</label>
+						<div id="setLedAgingLebel" hidden>
+							<label id="ledAgingLebelLabel" for="ledAgingLebel">LEDの劣化度合い: <span id="ledAgingLebelValue">3</span></label>
+							<input type="range" id="ledAgingLebel" min="1" max="7" value="3" step="1">
+						</div>
+					</div>
+					
+					<div id="scroll" hidden>
+						<label>
+							<input type="checkbox" id="scrollCheck">
+							スクロール
+						</label>
+						<textarea id="scrollText" hidden></textarea>
+						<h2 id="scrollStatusLabel" hidden>スクロール文字対応状況</h2>
+						<div id="scrollPreview" hidden></div>
+						<h3 id="scrollPreviewLabel" hidden><span style="color: red; font-weight: bold;">赤文字</span>：未対応　黒文字：対応</h3>
+						<button id="startScrollBtn" hidden>スクロール更新</button>
+					</div>
+
+					<div id="explanation" hidden>
+						<h2>このシミュレータについて</h2>
+						<div id="explanationLabel"></div>
+					</div>
+					
+					<div id="referenceSite" hidden>
+						<h2>参考サイト</h2>
+						<label>一部の再現ドットは、以下のサイトに掲載されている再現画像を参考にドット打ちさせていただきました。</label>
+						<div id="referenceSiteLink"></div>
+					</div>
+				</aside>
+
+				<main>
+					<div class="ledFrame">
+						<canvas id="led" width="895" height="223"></canvas>
+					</div>
+				</main>
+        			</div>
+		</div>
+
+		<footer id="status">
+        </footer>
+
+	<script src="js/state.js"></script>
+	<script src="js/constants.js"></script>
+	<script src="js/dom.js"></script>
+	<script src="js/json.js"></script>
+	<script src="js/buttons.js"></script>
+	<script src="js/display.js"></script>
+	<script src="js/render.js"></script>
+	<script src="js/vehicle.js"></script>
+    <script src="js/script.js"></script>
+    </body>
+</html>
