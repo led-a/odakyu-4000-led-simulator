@@ -2191,6 +2191,25 @@ function setupVehicleUI() {
             );
         }
     });
+    const selectedNext = document.querySelector("#nextModeButtons button.selected");
+    const selectedInformation = document.querySelector("#informationButtons button.selected");
+    if (selectedNext?.disabled) {
+        previousNextId = nextId;
+        selectedNext.classList.remove("selected");
+        selectedNext.classList.add("sub_selected");
+        nextId = null;
+        displayMode = "normal";
+        const nextModeLabel = document.getElementById("nextMode");
+        if (nextModeLabel) nextModeLabel.textContent = "次駅:なし";
+    }
+    if (selectedInformation?.disabled) {
+        previousInformationId = informationId;
+        selectedInformation.classList.remove("selected");
+        selectedInformation.classList.add("sub_selected");
+        informationId = null;
+        const informationLabel = document.getElementById("information");
+        if (informationLabel) informationLabel.textContent = "案内:なし";
+    }
     const selectedDestination = document.querySelector("#destinationButtons button.selected");
     const selectedCarNumber = document.querySelector("#carNumberButtons button.selected");
     if (selectedDestination?.disabled) {
@@ -2211,6 +2230,33 @@ function setupVehicleUI() {
         carNumberLabel.textContent = "号車:なし";
         render();
         startRenderLoop();
+    }
+    if (!isSpecialType && previousNextId !== null && nextId === null) {
+        const previousNextButton = [...nextButtons].find(nextBtn =>
+            nextBtn.dataset.nextId === String(previousNextId)
+        );
+        if (previousNextButton && !previousNextButton.disabled) {
+            nextId = previousNextId;
+            previousNextButton.classList.remove("sub_selected");
+            previousNextButton.classList.add("selected");
+            displayMode = "next";
+            const nextModeLabel = document.getElementById("nextMode");
+            if (nextModeLabel) nextModeLabel.textContent = "次駅:" + getName("next", nextId);
+            previousNextId = null;
+        }
+    }
+    if (!isSpecialType && previousInformationId !== null && informationId === null) {
+        const previousInformationButton = [...informationButtons].find(informationBtn =>
+            informationBtn.dataset.informationId === String(previousInformationId)
+        );
+        if (previousInformationButton && !previousInformationButton.disabled) {
+            informationId = previousInformationId;
+            previousInformationButton.classList.remove("sub_selected");
+            previousInformationButton.classList.add("selected");
+            const informationLabel = document.getElementById("information");
+            if (informationLabel) informationLabel.textContent = "案内:" + getName("information", informationId);
+            previousInformationId = null;
+        }
     }
     if (!isSpecialType && !isShiosai && previousDestinationId != null && destinationId === null) {
         destinationId = previousDestinationId;
