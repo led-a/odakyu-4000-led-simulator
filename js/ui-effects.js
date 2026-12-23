@@ -1,4 +1,4 @@
-import { animate, inView } from "https://cdn.jsdelivr.net/npm/motion@12.23.24/+esm";
+import { animate, inView, press } from "https://cdn.jsdelivr.net/npm/motion@12.23.24/+esm";
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -33,8 +33,10 @@ function setupMotion() {
 
   if ("IntersectionObserver" in window) {
     inView(groups, element => {
-      animate(element, { opacity: [0, 1], y: [14, 0] }, {
-        duration: .48,
+      const index = groups.indexOf(element);
+      animate(element, { opacity: [0, 1], y: [12, 0], scale: [.99, 1] }, {
+        duration: .46,
+        delay: Math.max(0, index) * .045,
         easing: [0.22, 1, 0.36, 1]
       });
       element.classList.add("ui-in-view");
@@ -43,16 +45,30 @@ function setupMotion() {
     groups.forEach(group => group.classList.add("ui-in-view"));
   }
 
-  document.addEventListener("pointerover", event => {
-    const button = event.target.closest("#sidebar button");
-    if (!button || button.disabled || button.contains(event.relatedTarget)) return;
-    animate(button, { y: -2, scale: 1.015 }, { duration: .18, easing: "ease-out" });
-  });
-  document.addEventListener("pointerout", event => {
-    const button = event.target.closest("#sidebar button");
-    if (!button || button.contains(event.relatedTarget)) return;
-    animate(button, { y: 0, scale: 1 }, { duration: .22, easing: [0.22, 1, 0.36, 1] });
-  });
+  // Press feedback starts immediately on pointer-down, then releases softly.
+  const wiredButtons = new WeakSet();
+  const wirePress = root => {
+    root.querySelectorAll("#sidebar button").forEach(button => {
+      if (wiredButtons.has(button) || button.disabled) return;
+      wiredButtons.add(button);
+      press(button, () => {
+        animate(button, { scale: .965, y: 1.5 }, {
+          duration: .09,
+          easing: [0.2, 0.8, 0.2, 1]
+        });
+        return () => animate(button, { scale: 1, y: 0 }, {
+          duration: .19,
+          easing: [0.22, 1, 0.36, 1]
+        });
+      });
+    });
+  };
+  const sidebarForPress = document.getElementById("sidebar");
+  if (sidebarForPress) {
+    wirePress(sidebarForPress);
+    const buttonObserver = new MutationObserver(() => wirePress(sidebarForPress));
+    buttonObserver.observe(sidebarForPress, { childList: true, subtree: true });
+  }
 
   groups.forEach(group => {
     group.addEventListener("pointermove", event => {
@@ -67,7 +83,7 @@ function setupMotion() {
       if (record.type !== "attributes" || record.attributeName !== "class") continue;
       const button = record.target;
       if (button.classList.contains("selected")) {
-        animate(button, { scale: [.96, 1.035, 1] }, { duration: .36, easing: [0.22, 1, 0.36, 1] });
+        animate(button, { scale: [.985, 1] }, { duration: .18, easing: [0.22, 1, 0.36, 1] });
       }
     }
   });
