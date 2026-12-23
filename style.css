@@ -552,6 +552,18 @@ button:not(:disabled):active, button:not(:disabled).tap {
     }
 }
 
+#error {
+    border: 2px solid #d49b00;
+    border-radius: 8px;
+    padding: 5px;
+    margin-top: 15px;
+    margin-bottom: 0;
+    background: #fbc02d;
+    gap: 8px;
+    color: #000;
+    margin-bottom: 8px;
+}
+
 #explanation {
     border: 2px solid #9a9a9a;
     border-radius: 8px;

@@ -108,7 +108,7 @@ function createTypeButtons() {
         const typeButtons = document.querySelectorAll("#typeButtons button");
         typeButtons.forEach(typeBtn => {
             const typeName = typeBtn.textContent.trim();
-            const specialType = typeName === "aa";
+            const specialType = typeName === "試運転";
             typeBtn.disabled = specialType;
             if (specialType) {
                 setButtonDisabled(
@@ -378,11 +378,13 @@ function createTypeButtons() {
                 clickTypeBtn = true;
                 const destinationButtons = document.querySelectorAll("#destinationButtons button");
                 const carNumberButtons = document.querySelectorAll("#carNumberButtons button");
+                const nextButtons = document.querySelectorAll("#nextModeButtons button");
+                const informationButtons = document.querySelectorAll("#informationButtons button");
                 const isSpecialType =
                     label === "回送" ||
                     label === "試運転" ||
                     label === "臨時" ||
-                    label === "団体" ||
+                    label === "団体専用" ||
                     label === "快速" ||
                     label === "JR";
                 const isShiosai =
@@ -431,6 +433,28 @@ function createTypeButtons() {
                     const cursorLabel2 = document.getElementById ("cursorLabel2");
                     if (label === "回送") {
                         cursorLabel2.textContent = `「回送」では号車を表示しません。`
+                    }
+                })
+                nextButtons.forEach(nextBtn => {
+                    const isNoNext = nextBtn.textContent.trim() === "次駅なし";
+                    nextBtn.disabled = !isNoNext && isSpecialType;
+                    if (isSpecialType) {
+                        setButtonDisabled(
+                            nextBtn,
+                            isSpecialType,
+                            `「${label}」では次駅を表示しません。`
+                        );
+                    }
+                })
+                informationButtons.forEach(informationBtn => {
+                    const isNoInformation = informationBtn.textContent.trim() === "案内なし";
+                    informationBtn.disabled = !isNoInformation && isSpecialType;
+                    if (isSpecialType) {
+                        setButtonDisabled(
+                            informationBtn,
+                            isSpecialType,
+                            `「${label}」の案内を表示しません。`
+                        );
                     }
                 })
                 const selectedDestination = document.querySelector("#destinationButtons button.selected");
@@ -752,6 +776,25 @@ function createDestinationButtons() {
             setTimeSetting();
         }
         startRenderLoop();
+        if (destinationId) { 
+            const dest = getItem("destination", destinationId);
+            const error = document.getElementById("error");
+            if (nextId === null && !dest.view.normal) {
+                error.hidden = false;
+                error.textContent = `「${getName("destination", destinationId)}」（次駅なし）の表示データはありません。`
+            } else if (nextId !== null && !dest.view.small) {
+                error.hidden = false;
+                error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の表示データはありません。`
+            } else if (nextId !== null && !dest.view.small.ja) {
+                error.hidden = false;
+                error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の日本語の表示データはありません。`
+            } else if (nextId !== null && !dest.view.small.en) {
+                error.hidden = false;
+                error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の英語の表示データはありません。`
+            } else {
+                error.hidden = true;
+            }
+        }
     });
     container.appendChild(normalBtn);
     if (config.destinationDistinction) {
@@ -983,6 +1026,24 @@ function createDestinationButtons() {
                         setTimeSetting();
                     }
                     startRenderLoop();
+                    if (destinationId) { 
+                        const error = document.getElementById("error");
+                        if (nextId === null && !dest.view.normal) {
+                            error.hidden = false;
+                            error.textContent = `「${getName("destination", destinationId)}」（次駅なし）の表示データはありません。`
+                        } else if (nextId !== null && !dest.view.small) {
+                            error.hidden = false;
+                            error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の表示データはありません。`
+                        } else if (nextId !== null && !dest.view.small.ja) {
+                            error.hidden = false;
+                            error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の日本語の表示データはありません。`
+                        } else if (nextId !== null && !dest.view.small.en) {
+                            error.hidden = false;
+                            error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の英語の表示データはありません。`
+                        } else {
+                            error.hidden = true;
+                        }
+                    }
                 });
             groupContainer.appendChild(btn);
             });
@@ -1101,6 +1162,24 @@ function createDestinationButtons() {
                     setTimeSetting();
                 }
                 startRenderLoop();
+                if (destinationId) { 
+                    const error = document.getElementById("error");
+                    if (nextId === null && !dest.view.normal) {
+                        error.hidden = false;
+                        error.textContent = `「${getName("destination", destinationId)}」（次駅なし）の表示データはありません。`
+                    } else if (nextId !== null && !dest.view.small) {
+                        error.hidden = false;
+                        error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の表示データはありません。`
+                    } else if (nextId !== null && !dest.view.small.ja) {
+                        error.hidden = false;
+                        error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の日本語の表示データはありません。`
+                    } else if (nextId !== null && !dest.view.small.en) {
+                        error.hidden = false;
+                        error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の英語の表示データはありません。`
+                    } else {
+                        error.hidden = true;
+                    }
+                }
             });
             document.querySelectorAll("#destinationButtons button").forEach(destinationBtn => {
                 if (destinationBtn.textContent.trim() === "横浜・大船" || destinationBtn.textContent.trim() === "小田原") {
@@ -1140,6 +1219,25 @@ function createNextModeButtons() {
             setTimeSetting();
         }
         startRenderLoop();
+        if (destinationId) { 
+            const dest = getItem("destination", destinationId);
+            const error = document.getElementById("error");
+            if (nextId === null && !dest.view.normal) {
+                error.hidden = false;
+                error.textContent = `「${getName("destination", destinationId)}」（次駅なし）の表示データはありません。`
+            } else if (nextId !== null && !dest.view.small) {
+                error.hidden = false;
+                error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の表示データはありません。`
+            } else if (nextId !== null && !dest.view.small.ja) {
+                error.hidden = false;
+                error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の日本語の表示データはありません。`
+            } else if (nextId !== null && !dest.view.small.en) {
+                error.hidden = false;
+                error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の英語の表示データはありません。`
+            } else {
+                error.hidden = true;
+            }
+        }
     });
     container.appendChild(normalBtn);
     if (config.nextModeDistinction) {
@@ -1214,6 +1312,25 @@ function createNextModeButtons() {
                         setTimeSetting();
                     }
                     startRenderLoop();
+                    if (destinationId) { 
+                        const dest = getItem("destination", destinationId);
+                        const error = document.getElementById("error");
+                        if (nextId === null && !dest.view.normal) {
+                            error.hidden = false;
+                            error.textContent = `「${getName("destination", destinationId)}」（次駅なし）の表示データはありません。`
+                        } else if (nextId !== null && !dest.view.small) {
+                            error.hidden = false;
+                            error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の表示データはありません。`
+                        } else if (nextId !== null && !dest.view.small.ja) {
+                            error.hidden = false;
+                            error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の日本語の表示データはありません。`
+                        } else if (nextId !== null && !dest.view.small.en) {
+                            error.hidden = false;
+                            error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の英語の表示データはありません。`
+                        } else {
+                            error.hidden = true;
+                        }
+                    }
                 });
             groupContainer.appendChild(btn);
             });
@@ -1900,7 +2017,7 @@ function setupVehicleUI() {
         label === "回送" ||
         label === "試運転" ||
         label === "臨時" ||
-        label === "団体" ||
+        label === "団体専用" ||
         label === "快速" ||
         label === "JR";
     const isShiosai =
@@ -1908,7 +2025,7 @@ function setupVehicleUI() {
         label === "特急しおさい（総武本線経由）";
     typeButtons.forEach(typeBtn => {
         const typeName = typeBtn.textContent.trim();
-        const specialType = typeName === "aa";
+        const specialType = typeName === "試運転";
         typeBtn.disabled = specialType;
         if (specialType) {
             setButtonDisabled(
@@ -2019,6 +2136,26 @@ function setupVehicleUI() {
             btn.remove();
         }
     });
+
+    if (destinationId) { 
+        const dest = getItem("destination", destinationId);
+        const error = document.getElementById("error");
+        if (nextId === null && !dest.view.normal) {
+            error.hidden = false;
+            error.textContent = `「${getName("destination", destinationId)}」（次駅なし）の表示データはありません。`
+        } else if (nextId !== null && !dest.view.small) {
+            error.hidden = false;
+            error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の表示データはありません。`
+        } else if (nextId !== null && !dest.view.small.ja) {
+            error.hidden = false;
+            error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の日本語の表示データはありません。`
+        } else if (nextId !== null && !dest.view.small.en) {
+            error.hidden = false;
+            error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の英語の表示データはありません。`
+        } else {
+            error.hidden = true;
+        }
+    }
 
     const verticalSlide = document.getElementById("verticalSlide");
 
