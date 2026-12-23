@@ -1196,6 +1196,7 @@ function createNextModeButtons() {
     const nextModeCategory = getCategory("next");
     if (!nextModeCategory) return;
     const normalBtn = document.createElement("button");
+    const previousNextId = window.previousNextId ?? null;
     container.classList.remove("groupedButtons", "normalButtons");
     if (config.nextModeDistinction) {
         container.classList.add("groupedButtons");
@@ -1212,6 +1213,9 @@ function createNextModeButtons() {
         langIndex = 0;
         nextId = null;
         clickTypeBtn = false;
+        const subSelectedNext = container.querySelector("button.sub_selected");
+        if (subSelectedNext) subSelectedNext.classList.remove("sub_selected");
+        window.previousNextId = null;
         const nextModeLabel = document.getElementById("nextMode");
         nextModeLabel.textContent = "次駅:なし"
         frame = 0;
@@ -1256,6 +1260,9 @@ function createNextModeButtons() {
                     btn.textContent = label;
                     btn.addEventListener("click", () => {
                         setSelected(container, btn);
+                        const subSelectedNext = container.querySelector("button.sub_selected");
+                        if (subSelectedNext) subSelectedNext.classList.remove("sub_selected");
+                        window.previousNextId = null;
                         nextId = item.id;
                         clickTypeBtn = false;
                         const nextModeLabel = document.getElementById("nextMode");
@@ -1300,6 +1307,9 @@ function createNextModeButtons() {
                 }
                 btn.addEventListener("click", () => {
                     setSelected(container, btn);
+                    const subSelectedNext = container.querySelector("button.sub_selected");
+                    if (subSelectedNext) subSelectedNext.classList.remove("sub_selected");
+                    window.previousNextId = null;
                     displayMode = "next";
                     langIndex = 0;
                     nextId = item.id;
@@ -1356,6 +1366,9 @@ function createNextModeButtons() {
             }
             btn.addEventListener ("click", () => {
                 setSelected(container, btn);
+                const subSelectedNext = container.querySelector("button.sub_selected");
+                if (subSelectedNext) subSelectedNext.classList.remove("sub_selected");
+                window.previousNextId = null;
                 displayMode = "next";
                 langIndex = 0;
                 nextId = item.id;
@@ -1379,6 +1392,7 @@ function createInformationButtons() {
     const informationCategory = getCategory("information");
     if (!informationCategory) return;
     const normalBtn = document.createElement("button");
+    const previousInformationId = window.previousInformationId ?? null;
     container.classList.remove("groupedButtons", "normalButtons");
     if (config.informationDistinction) {
         container.classList.add("groupedButtons");
@@ -1393,6 +1407,9 @@ function createInformationButtons() {
         }
         informationId = null;
         clickTypeBtn = false;
+        const subSelectedInformation = container.querySelector("button.sub_selected");
+        if (subSelectedInformation) subSelectedInformation.classList.remove("sub_selected");
+        window.previousInformationId = null;
         const informationLabel = document.getElementById("information");
         informationLabel.textContent = "案内:なし"
         frame = 0;
@@ -1422,6 +1439,9 @@ function createInformationButtons() {
                     btn.textContent = label;
                     btn.addEventListener("click", () => {
                         setSelected(container, btn);
+                        const subSelectedInformation = container.querySelector("button.sub_selected");
+                        if (subSelectedInformation) subSelectedInformation.classList.remove("sub_selected");
+                        window.previousInformationId = null;
                         informationId = info.id;
                         clickTypeBtn = false;
                         const informationLabel = document.getElementById("information");
@@ -1478,6 +1498,9 @@ function createInformationButtons() {
                 }
                 btn.addEventListener("click", () => {
                     setSelected(container, btn);
+                    const subSelectedInformation = container.querySelector("button.sub_selected");
+                    if (subSelectedInformation) subSelectedInformation.classList.remove("sub_selected");
+                    window.previousInformationId = null;
                     informationId = info.id;
                     clickTypeBtn = false;
                     const informationLabel = document.getElementById("information");
