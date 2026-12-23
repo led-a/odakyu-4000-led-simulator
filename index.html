@@ -5,13 +5,17 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>小田急4000形LEDシミュレータ</title>
 	<link rel="stylesheet" href="style.css">
+	<link rel="stylesheet" href="css/ui-effects.css">
     </head>
 
     <body>
 
 
     	<header id="tittle">
-        	<h1 class="scroll-fade-title">小田急4000形LEDシミュレータ</h1>
+        	<div class="ui-title-row">
+            <h1 class="scroll-fade-title">小田急4000形LEDシミュレータ</h1>
+            <span id="uiLottie" class="ui-lottie-mark" aria-hidden="true"></span>
+        </div>
     	</header>
 
 		<div id="simulator">
@@ -164,5 +168,7 @@
 	<script src="js/render.js"></script>
 	<script src="js/vehicle.js"></script>
     <script src="js/script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.13.0/lottie.min.js"></script>
+    <script type="module" src="js/ui-effects.js"></script>
     </body>
 </html>
