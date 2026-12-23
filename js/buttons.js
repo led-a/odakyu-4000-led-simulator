@@ -1198,7 +1198,6 @@ function createNextModeButtons() {
     const nextModeCategory = getCategory("next");
     if (!nextModeCategory) return;
     const normalBtn = document.createElement("button");
-    const previousNextId = window.previousNextId ?? null;
     container.classList.remove("groupedButtons", "normalButtons");
     if (config.nextModeDistinction) {
         container.classList.add("groupedButtons");
@@ -1215,9 +1214,6 @@ function createNextModeButtons() {
         langIndex = 0;
         nextId = null;
         clickTypeBtn = false;
-        const previousNextButton = container.querySelector("button.sub_selected");
-        if (previousNextButton) previousNextButton.classList.remove("sub_selected");
-        previousNextId = null;
         const subSelectedNext = container.querySelector("button.sub_selected");
         if (subSelectedNext) subSelectedNext.classList.remove("sub_selected");
         window.previousNextId = null;
@@ -1256,6 +1252,8 @@ function createNextModeButtons() {
                     const btn = document.createElement("button");
                     if (item.id === nextId) {
                         btn.classList.add("selected");
+                    } else if (item.id === window.previousNextId) {
+                        btn.classList.add("sub_selected");
                     }
                     const label =
                         item.view?.normal?.ja?.name ??
@@ -1300,6 +1298,8 @@ function createNextModeButtons() {
                 const btn = document.createElement("button");
                 if (item.id === nextId) {
                     btn.classList.add("selected");
+                } else if (item.id === window.previousNextId) {
+                    btn.classList.add("sub_selected");
                 }
                 const label =
                     item.view?.normal?.ja?.name ??
@@ -1399,7 +1399,6 @@ function createInformationButtons() {
     const informationCategory = getCategory("information");
     if (!informationCategory) return;
     const normalBtn = document.createElement("button");
-    const previousInformationId = window.previousInformationId ?? null;
     container.classList.remove("groupedButtons", "normalButtons");
     if (config.informationDistinction) {
         container.classList.add("groupedButtons");
@@ -1414,9 +1413,6 @@ function createInformationButtons() {
         }
         informationId = null;
         clickTypeBtn = false;
-        const previousInformationButton = container.querySelector("button.sub_selected");
-        if (previousInformationButton) previousInformationButton.classList.remove("sub_selected");
-        previousInformationId = null;
         const subSelectedInformation = container.querySelector("button.sub_selected");
         if (subSelectedInformation) subSelectedInformation.classList.remove("sub_selected");
         window.previousInformationId = null;
@@ -1436,6 +1432,8 @@ function createInformationButtons() {
                     const btn = document.createElement("button");
                     if (info.id === informationId) {
                         btn.classList.add("selected");
+                    } else if (info.id === window.previousInformationId) {
+                        btn.classList.add("sub_selected");
                     }
                     const label =
                         info.view?.full?.ja?.name ??
@@ -1484,6 +1482,8 @@ function createInformationButtons() {
                 const btn = document.createElement("button");
                 if (info.id === informationId) {
                     btn.classList.add("selected");
+                } else if (info.id === window.previousInformationId) {
+                    btn.classList.add("sub_selected");
                 }
                 const label =
                     info.view?.full?.ja?.name ??
