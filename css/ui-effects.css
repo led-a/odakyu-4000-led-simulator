@@ -215,3 +215,139 @@ button:not(:disabled):hover {
     background: radial-gradient(ellipse at 50% 50%, rgba(94,105,79,.16), transparent 65%), rgba(18,26,22,.99);
   }
 }
+
+
+/* Apple HIG-inspired color refinement:
+   neutral surfaces carry the interface; one accent communicates selection/action. */
+:root {
+  --ui-bg: #171a18;
+  --ui-surface: #222724;
+  --ui-surface-raised: #2b312c;
+  --ui-border: rgba(238, 235, 224, .13);
+  --ui-text: #f0efe9;
+  --ui-muted: #b8b8ae;
+  --ui-accent: #c5a66b;
+  --ui-accent-bright: #e0c58e;
+  --ui-card-border: rgba(238, 235, 224, .13);
+  color-scheme: dark;
+}
+body {
+  background:
+    radial-gradient(ellipse at 14% 0%, rgba(108, 113, 91, .10), transparent 34rem),
+    linear-gradient(145deg, #151916 0%, #1b211d 52%, #151a17 100%);
+}
+body::before {
+  background: none;
+  animation: none;
+}
+#tittle {
+  background: rgba(24, 29, 25, .98);
+  border-bottom: 1px solid var(--ui-border);
+  box-shadow: 0 8px 24px rgba(0,0,0,.16);
+}
+#tittle h1 {
+  background: none;
+  color: var(--ui-text);
+  -webkit-text-fill-color: currentColor;
+}
+#simulator main {
+  background: linear-gradient(145deg, #1b211d, #202721);
+}
+#simulator main::before {
+  opacity: .14;
+  background-image:
+    linear-gradient(rgba(238,235,224,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(238,235,224,.045) 1px, transparent 1px);
+}
+.ledFrame {
+  border-color: rgba(197,166,107,.34);
+  background: linear-gradient(145deg, #090c0a, #151a16 55%, #090c0a);
+  box-shadow: 0 22px 54px rgba(0,0,0,.42), 0 0 0 1px rgba(255,255,255,.035) inset;
+}
+.ledFrame::before {
+  background: linear-gradient(120deg, rgba(197,166,107,.48), rgba(238,235,224,.06) 48%, rgba(197,166,107,.28));
+}
+#sidebar, #simulator #sidebar {
+  background: #1b211d;
+  border-top-color: var(--ui-border);
+  box-shadow: 0 -8px 26px rgba(0,0,0,.14);
+}
+#buttonGroup > div:not(#cursorLabel):not(#cursorLabel2):not(#cursorLabel3) {
+  border-color: var(--ui-card-border);
+  background: #242b26;
+  box-shadow: 0 6px 18px rgba(0,0,0,.15);
+}
+#buttonGroup > div:not(#cursorLabel):not(#cursorLabel2):not(#cursorLabel3):hover {
+  border-color: rgba(238,235,224,.25);
+  box-shadow: 0 9px 22px rgba(0,0,0,.2);
+}
+#buttonGroup > div:not(#cursorLabel):not(#cursorLabel2):not(#cursorLabel3)::after {
+  background: radial-gradient(260px circle at var(--spot-x, 50%) var(--spot-y, 0%), rgba(238,235,224,.055), transparent 68%);
+}
+.buttonGroup, .selectGroup {
+  border-color: rgba(238,235,224,.10);
+  background: rgba(12,16,13,.36);
+}
+button {
+  border-color: rgba(238,235,224,.14);
+  color: #e9e9e2;
+  background: #303832;
+  box-shadow: 0 2px 7px rgba(0,0,0,.16);
+}
+button::before { background: none; }
+button:not(:disabled):hover {
+  border-color: rgba(238,235,224,.28);
+  color: #fff;
+  background: #3a443c;
+  box-shadow: 0 4px 12px rgba(0,0,0,.22);
+}
+.buttonGroup button.selected, .selectGroup button.selected {
+  border-color: #e0c58e;
+  color: #211d14;
+  background: var(--ui-accent);
+  box-shadow: 0 0 0 1px rgba(224,197,142,.18), 0 3px 10px rgba(0,0,0,.2);
+}
+.buttonGroup button.sub_selected {
+  border-color: rgba(238,235,224,.28);
+  color: #f0efe9;
+  background: #515b52;
+  box-shadow: none;
+}
+.groupHeader {
+  border-color: rgba(238,235,224,.13);
+  color: #e9e8e1;
+  background: #303832;
+}
+.groupHeader:hover {
+  border-color: rgba(238,235,224,.28);
+  color: #fff;
+  background: #3a443c;
+}
+#verticalSlide, #animation, #ledAgingGroup, #scroll, #explanation, #referenceSite, #setTime {
+  border-color: var(--ui-border);
+  background: var(--ui-surface);
+}
+.displayLabel, #explanation h2, #referenceSite h2 { color: var(--ui-text); }
+#referenceSiteLink a { color: var(--ui-accent-bright); }
+#status { color: var(--ui-muted); background: #151a17; }
+button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline-color: var(--ui-accent-bright);
+}
+#cursorLabel, #cursorLabel2, #cursorLabel3 {
+  border-color: rgba(238,235,224,.2);
+  color: var(--ui-text);
+  background: rgba(18,22,19,.98);
+}
+@media (prefers-contrast: more) {
+  :root {
+    --ui-border: rgba(255,255,255,.32);
+    --ui-card-border: rgba(255,255,255,.32);
+    --ui-muted: #deded5;
+  }
+  button, .groupHeader, .buttonGroup, .selectGroup {
+    border-color: rgba(255,255,255,.38);
+  }
+  .buttonGroup button.selected, .selectGroup button.selected {
+    border: 2px solid #fff0c8;
+  }
+}
