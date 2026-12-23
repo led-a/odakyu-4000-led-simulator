@@ -1318,13 +1318,15 @@ function startNexAnimation() {
 const destinationButtons = document.getElementById("destinationButtons");
 const typeButtons = document.getElementById("typeButtons");
 const carNumberButtons = document.getElementById("carNumberButtons");
+const nextButtons = document.getElementById("nextModeButtons");
+const informationButtons = document.getElementById("informationButtons");
 const cursorLabel = document.getElementById("cursorLabel");
 const cursorLabel2 = document.getElementById("cursorLabel2");
 const cursorLabel3 = document.getElementById("cursorLabel3");
 
 destinationButtons.addEventListener("mouseenter", (event) => {
     if (event.target.tagName === "BUTTON" && event.target.disabled) {
-        const isOdawara = event.target.textContent.trim() === "小田原";
+        const isOdawara = event.target.textContent.trim() === "aa";
         (isOdawara ? cursorLabel3 : cursorLabel).style.display = "block";
     }
 }, true);
@@ -1336,7 +1338,7 @@ destinationButtons.addEventListener("mousemove", (event) => {
         return;
     }
 
-    const isOdawara = event.target.textContent.trim() === "小田原";
+    const isOdawara = event.target.textContent.trim() === "aa";
     const label = isOdawara ? cursorLabel3 : cursorLabel;
 
     cursorLabel.style.display = isOdawara ? "none" : "block";
@@ -1365,6 +1367,26 @@ typeButtons.addEventListener("mousemove", (event) => {
     cursorLabel.style.left = `${event.clientX + 12}px`;
     cursorLabel.style.top = `${event.clientY - 30}px`;
 });
+nextButtons.addEventListener("mousemove", (event) => {
+    if (event.target.tagName !== "BUTTON" || !event.target.disabled) {
+        cursorLabel.style.display = "none";
+        return;
+    }
+
+    cursorLabel.style.display = "block";
+    cursorLabel.style.left = `${event.clientX + 12}px`;
+    cursorLabel.style.top = `${event.clientY - 30}px`;
+});
+informationButtons.addEventListener("mousemove", (event) => {
+    if (event.target.tagName !== "BUTTON" || !event.target.disabled) {
+        cursorLabel.style.display = "none";
+        return;
+    }
+
+    cursorLabel.style.display = "block";
+    cursorLabel.style.left = `${event.clientX + 12}px`;
+    cursorLabel.style.top = `${event.clientY - 30}px`;
+});
 
 function hideCursorLabels() {
     cursorLabel.style.display = "none";
@@ -1383,6 +1405,12 @@ typeButtons.addEventListener("mouseleave", () => {
 });
 carNumberButtons.addEventListener("mouseleave", () => {
     cursorLabel2.style.display = "none";
+});
+nextButtons.addEventListener("mouseleave", () => {
+    cursorLabel.style.display = "none";
+});
+informationButtons.addEventListener("mouseleave", () => {
+    cursorLabel.style.display = "none";
 });
 
 function setButtonDisabled(btn, disabled, message = "") {

@@ -1,7 +1,8 @@
 {
     "name": "小田急4000形",
 
-    "explanation": "a",
+    "hasExplanation": true,
+    "explanation": "小田急4000形の側面行先表示器の表示（現行のROM）を再現しました。種別、行先、案内（路線名や直通案内）、次駅をそれぞれ個別に設定できます。行先と次駅の選択ボタンは、路線名が書かれた部分をクリックすると表示されます。",
 
     "hasType": true,
     "hasDestination": true,

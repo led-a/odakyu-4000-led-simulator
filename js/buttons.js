@@ -393,7 +393,7 @@ function createTypeButtons() {
                 destinationButtons.forEach(destinationBtn => {
                     const destinationName = destinationBtn.textContent.trim();
                     const isOfuna = destinationName === "横浜・大船";
-                    const isOdawara = destinationName === "小田原";
+                    const isOdawara = destinationName === "aa";
                     const isNoDestination = destinationName === "行先なし";
                     const isSpecialDestination = 
                         destinationName === "札幌" 
@@ -453,7 +453,7 @@ function createTypeButtons() {
                         setButtonDisabled(
                             informationBtn,
                             isSpecialType,
-                            `「${label}」の案内を表示しません。`
+                            `「${label}」では案内を表示しません。`
                         );
                     }
                 });
@@ -829,7 +829,7 @@ function createDestinationButtons() {
             } else if (nextId !== null && !dest.view.small.ja) {
                 error.hidden = false;
                 error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の日本語の表示データはありません。`
-            } else if (nextId !== null && !dest.view.small.en) {
+            } else if (nextId !== null && (!dest.view.small.en || dest.view.small.en.data === null)) {
                 error.hidden = false;
                 error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の英語の表示データはありません。`
             } else {
@@ -951,14 +951,14 @@ function createDestinationButtons() {
             }
             const header = document.createElement("div");
             header.className = "groupHeader";
-            header.textContent = "▸  " + group.name + "の行先一覧を開く";
+            header.textContent = "▸  " + group.name;
             const groupContainer = document.createElement("div");
             groupContainer.className = "groupButtons";
             groupContainer.hidden = true;
             header.addEventListener("click", () => {
                 groupContainer.hidden = !groupContainer.hidden;
                 header.textContent =
-                    (groupContainer.hidden ? "▸  " : "▾  ") + group.name + (groupContainer.hidden ? "の行先一覧を開く" : "の行先一覧を閉じる");
+                    (groupContainer.hidden ? "▸  " : "▾  ") + group.name;
             });
             container.appendChild(header);
             container.appendChild(groupContainer);
@@ -1078,7 +1078,7 @@ function createDestinationButtons() {
                         } else if (nextId !== null && !dest.view.small.ja) {
                             error.hidden = false;
                             error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の日本語の表示データはありません。`
-                        } else if (nextId !== null && !dest.view.small.en) {
+                        } else if (nextId !== null && (!dest.view.small.en || dest.view.small.en.data === null)) {
                             error.hidden = false;
                             error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の英語の表示データはありません。`
                         } else {
@@ -1214,7 +1214,7 @@ function createDestinationButtons() {
                     } else if (nextId !== null && !dest.view.small.ja) {
                         error.hidden = false;
                         error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の日本語の表示データはありません。`
-                    } else if (nextId !== null && !dest.view.small.en) {
+                    } else if (nextId !== null && (!dest.view.small.en || dest.view.small.en.data === null)) {
                         error.hidden = false;
                         error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の英語の表示データはありません。`
                     } else {
@@ -1223,7 +1223,7 @@ function createDestinationButtons() {
                 }
             });
             document.querySelectorAll("#destinationButtons button").forEach(destinationBtn => {
-                if (destinationBtn.textContent.trim() === "横浜・大船" || destinationBtn.textContent.trim() === "小田原") {
+                if (destinationBtn.textContent.trim() === "横浜・大船" || destinationBtn.textContent.trim() === "aa") {
                     destinationBtn.disabled = (typeId === "item_0006" || typeId === "item_0007");
                 }
             });
@@ -1277,7 +1277,7 @@ function createNextModeButtons() {
             } else if (nextId !== null && !dest.view.small.ja) {
                 error.hidden = false;
                 error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の日本語の表示データはありません。`
-            } else if (nextId !== null && !dest.view.small.en) {
+            } else if (nextId !== null && (!dest.view.small.en || dest.view.small.en.data === null)) {
                 error.hidden = false;
                 error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の英語の表示データはありません。`
             } else {
@@ -1325,14 +1325,14 @@ function createNextModeButtons() {
             }
             const header = document.createElement("div");
             header.className = "groupHeader";
-            header.textContent = "▸ " + group.name + "の次駅を開く";
+            header.textContent = "▸ " + group.name;
             const groupContainer = document.createElement("div");
             groupContainer.className = "groupButtons";
             groupContainer.hidden = true;
             header.addEventListener("click", () => {
                 groupContainer.hidden = !groupContainer.hidden;
                 header.textContent =
-                    (groupContainer.hidden ? "▸ " : "▾ ") + group.name + (groupContainer.hidden ? "の次駅一覧を閉じる" : "の次駅一覧を開く");
+                    (groupContainer.hidden ? "▸ " : "▾ ") + group.name;
             });
             container.appendChild(header);
             container.appendChild(groupContainer);
@@ -1382,7 +1382,7 @@ function createNextModeButtons() {
                         } else if (nextId !== null && !dest.view.small.ja) {
                             error.hidden = false;
                             error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の日本語の表示データはありません。`
-                        } else if (nextId !== null && !dest.view.small.en) {
+                        } else if (nextId !== null && (!dest.view.small.en || dest.view.small.en.data === null)) {
                             error.hidden = false;
                             error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の英語の表示データはありません。`
                         } else {
@@ -2127,7 +2127,7 @@ function setupVehicleUI() {
     destinationButtons.forEach(destinationBtn => {
         const destinationName = destinationBtn.textContent.trim();
         const isOfuna = destinationName === "横浜・大船";
-        const isOdawara = destinationName === "小田原";
+        const isOdawara = destinationName === "aa";
         const isNoDestination = destinationName === "行先なし";
         const isSpecialDestination = 
             destinationName === "札幌"
@@ -2187,7 +2187,7 @@ function setupVehicleUI() {
             setButtonDisabled(
                 informationBtn,
                 isSpecialType,
-                `「${label}」の案内を表示しません。`
+                `「${label}」では案内を表示しません。`
             );
         }
     });
@@ -2306,7 +2306,7 @@ function setupVehicleUI() {
         } else if (nextId !== null && !dest.view.small.ja) {
             error.hidden = false;
             error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の日本語の表示データはありません。`
-        } else if (nextId !== null && !dest.view.small.en) {
+        } else if (nextId !== null && (!dest.view.small.en || dest.view.small.en.data === null)) {
             error.hidden = false;
             error.textContent = `「${getName("destination", destinationId)}」（次駅あり）の英語の表示データはありません。`
         } else {
