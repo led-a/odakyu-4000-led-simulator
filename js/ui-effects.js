@@ -67,7 +67,12 @@ function setupMotion() {
   if (sidebarForPress) {
     wirePress(sidebarForPress);
     const buttonObserver = new MutationObserver(() => wirePress(sidebarForPress));
-    buttonObserver.observe(sidebarForPress, { childList: true, subtree: true });
+    buttonObserver.observe(sidebarForPress, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["disabled"]
+    });
   }
 
   groups.forEach(group => {
