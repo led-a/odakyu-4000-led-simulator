@@ -72,9 +72,14 @@ function setupMotion() {
       }
     }
   });
-  document.querySelectorAll("#sidebar .buttonGroup button, #sidebar .selectGroup button").forEach(button => {
-    selectionObserver.observe(button, { attributes: true, attributeFilter: ["class"] });
-  });
+  const sidebar = document.getElementById("sidebar");
+  if (sidebar) {
+    selectionObserver.observe(sidebar, {
+      attributes: true,
+      attributeFilter: ["class"],
+      subtree: true
+    });
+  }
 }
 
 function init() {
