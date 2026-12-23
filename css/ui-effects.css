@@ -351,3 +351,191 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     border: 2px solid #fff0c8;
   }
 }
+
+
+/* Apple HIG-inspired light appearance: calm neutral surfaces, restrained teal accent. */
+:root {
+  color-scheme: light;
+  --ui-bg: #f4f6f5;
+  --ui-surface: #ffffff;
+  --ui-surface-raised: #ffffff;
+  --ui-border: #d9e0dd;
+  --ui-text: #202a27;
+  --ui-muted: #66736e;
+  --ui-accent: #397b70;
+  --ui-accent-bright: #28685e;
+  --ui-card-border: #dce3df;
+}
+html, body {
+  color: var(--ui-text);
+  background: #f4f6f5;
+}
+body {
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(57,123,112,.07), transparent 34rem),
+    linear-gradient(145deg, #f7f8f6 0%, #eef2ef 55%, #f5f7f5 100%);
+}
+body::before { display: none; }
+#tittle {
+  color: var(--ui-text);
+  background: rgba(255,255,255,.96);
+  border-bottom: 1px solid var(--ui-border);
+  box-shadow: 0 4px 18px rgba(28,45,38,.06);
+}
+#tittle h1 {
+  color: #263b35;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+#simulator main {
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(57,123,112,.07), transparent 60%),
+    linear-gradient(145deg, #eef2ef, #e8eeea);
+}
+#simulator main::before {
+  opacity: .42;
+  background-image:
+    linear-gradient(rgba(55,83,72,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(55,83,72,.045) 1px, transparent 1px);
+}
+.ledFrame {
+  /* Keep the actual LED housing dark for display contrast. */
+  border-color: #aab8b0;
+  background: linear-gradient(145deg, #101512, #202923 55%, #101512);
+  box-shadow: 0 18px 42px rgba(25,39,32,.20), 0 0 0 1px rgba(255,255,255,.12) inset;
+}
+.ledFrame::before {
+  background: linear-gradient(120deg, rgba(57,123,112,.48), rgba(255,255,255,.16) 48%, rgba(57,123,112,.24));
+}
+#sidebar, #simulator #sidebar {
+  color: var(--ui-text);
+  background: #f7f9f7;
+  border-top: 1px solid var(--ui-border);
+  box-shadow: 0 -5px 20px rgba(28,45,38,.05);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+#buttonGroup > div:not(#cursorLabel):not(#cursorLabel2):not(#cursorLabel3) {
+  border-color: var(--ui-card-border);
+  background: #fff;
+  box-shadow: 0 2px 9px rgba(31,48,40,.045);
+}
+#buttonGroup > div:not(#cursorLabel):not(#cursorLabel2):not(#cursorLabel3):hover {
+  border-color: #b7cbc3;
+  box-shadow: 0 5px 14px rgba(31,48,40,.07);
+}
+#buttonGroup > div:not(#cursorLabel):not(#cursorLabel2):not(#cursorLabel3)::after {
+  background: radial-gradient(260px circle at var(--spot-x, 50%) var(--spot-y, 0%), rgba(57,123,112,.07), transparent 68%);
+}
+.displayLabel, #explanation h2, #referenceSite h2 { color: #263b35; }
+.buttonGroup, .selectGroup {
+  border-color: #dce3df;
+  background: #f2f5f3;
+  scrollbar-color: #aabbb3 #edf1ee;
+}
+button {
+  border-color: #d3ddd8;
+  color: #293a34;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(28,45,38,.07);
+}
+button::before { background: none; }
+button:not(:disabled):hover {
+  border-color: #9dbbb0;
+  color: #203b33;
+  background: #f1f6f3;
+  box-shadow: 0 3px 9px rgba(28,45,38,.09);
+}
+button:not(:disabled):active, button:not(:disabled).tap {
+  background: #e8f0ec;
+}
+button:disabled {
+  border-color: #e2e7e4;
+  color: #9aa49f;
+  background: #f0f2f0;
+  box-shadow: none;
+}
+.buttonGroup button.selected, .selectGroup button.selected {
+  border-color: #397b70;
+  color: #fff;
+  background: #397b70;
+  box-shadow: 0 0 0 1px rgba(57,123,112,.12);
+}
+.buttonGroup button.sub_selected {
+  border-color: #a9c1b7;
+  color: #29473d;
+  background: #e5eee9;
+  box-shadow: none;
+}
+.groupHeader {
+  border-color: #d8e1dc;
+  color: #2d443a;
+  background: #e9efeb;
+}
+.groupHeader:hover {
+  border-color: #a9c3b8;
+  color: #203c32;
+  background: #e1ebe5;
+}
+#verticalSlide, #animation, #ledAgingGroup, #scroll, #explanation, #referenceSite, #setTime {
+  color: var(--ui-text);
+  border-color: var(--ui-border);
+  background: #fff;
+  box-shadow: 0 2px 9px rgba(31,48,40,.045);
+}
+#referenceSite label, #explanation label { color: var(--ui-muted); }
+#referenceSiteLink a { color: var(--ui-accent-bright); }
+#status {
+  color: #66736e;
+  background: #edf1ee;
+  border-top: 1px solid #dce3df;
+}
+input, textarea { accent-color: var(--ui-accent); }
+input[type="number"], textarea {
+  border-color: #d3ddd8;
+  color: #263b35;
+  background: #fff;
+}
+#setTime .numberInput {
+  border-color: #d3ddd8;
+  background: #fff;
+}
+#setTime .numberInput button {
+  color: #29473d;
+  background: #f0f4f1;
+}
+#setTime .numberInput button:hover {
+  color: #1f5147;
+  background: #e3eee8;
+}
+.timeSetting > span:last-child { color: #66736e; }
+#cursorLabel, #cursorLabel2, #cursorLabel3 {
+  border-color: #b9c9c1;
+  color: #f7faf8;
+  background: rgba(35,49,43,.97);
+  box-shadow: 0 5px 16px rgba(20,35,28,.18);
+}
+button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid #397b70;
+  outline-offset: 2px;
+}
+@media (max-width: 768px) {
+  #tittle { background: rgba(255,255,255,.98); }
+  #simulator main {
+    background: linear-gradient(145deg, #eef2ef, #e8eeea);
+  }
+  #sidebar, #simulator #sidebar { background: #f7f9f7; }
+}
+@media (prefers-contrast: more) {
+  :root {
+    --ui-border: #87968e;
+    --ui-card-border: #87968e;
+    --ui-muted: #46534c;
+  }
+  button, .groupHeader, .buttonGroup, .selectGroup {
+    border-color: #7b8982;
+  }
+  .buttonGroup button.selected, .selectGroup button.selected {
+    border: 2px solid #173f35;
+  }
+}
