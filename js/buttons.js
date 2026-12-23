@@ -2100,6 +2100,8 @@ function setupVehicleUI() {
     const typeButtons = document.querySelectorAll("#typeButtons button");
     const destinationButtons = document.querySelectorAll("#destinationButtons button");
     const carNumberButtons = document.querySelectorAll("#carNumberButtons button");
+    const nextButtons = document.querySelectorAll("#nextModeButtons button");
+    const informationButtons = document.querySelectorAll("#informationButtons button");
     const isSpecialType =
         label === "回送" ||
         label === "試運転" ||
@@ -2167,6 +2169,28 @@ function setupVehicleUI() {
             cursorLabel2.textContent = `「回送」では号車を表示しません。`
         }
     })
+    nextButtons.forEach(nextBtn => {
+        const isNoNext = nextBtn.textContent.trim() === "次駅なし";
+        nextBtn.disabled = !isNoNext && isSpecialType;
+        if (isSpecialType) {
+            setButtonDisabled(
+                nextBtn,
+                isSpecialType,
+                `「${label}」では次駅を表示しません。`
+            );
+        }
+    })
+    informationButtons.forEach(informationBtn => {
+        const isNoInformation = informationBtn.textContent.trim() === "案内なし";
+        informationBtn.disabled = !isNoInformation && isSpecialType;
+        if (isSpecialType) {
+            setButtonDisabled(
+                informationBtn,
+                isSpecialType,
+                `「${label}」の案内を表示しません。`
+            );
+        }
+    });
     const selectedDestination = document.querySelector("#destinationButtons button.selected");
     const selectedCarNumber = document.querySelector("#carNumberButtons button.selected");
     if (selectedDestination?.disabled) {
