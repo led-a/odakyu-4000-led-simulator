@@ -1,0 +1,91 @@
+/* Animate UI-inspired interactions and surfaces (vanilla CSS) */
+:root {
+  --motion-ease: cubic-bezier(.22, 1, .36, 1);
+  --ui-card-border: rgba(126, 207, 199, .20);
+}
+.ui-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.ui-lottie-mark {
+  display: block;
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  opacity: .9;
+}
+#buttonGroup > div:not(#cursorLabel):not(#cursorLabel2):not(#cursorLabel3) {
+  position: relative;
+  overflow: hidden;
+  border-color: var(--ui-card-border, rgba(126,207,199,.2));
+  transition: transform 420ms var(--motion-ease), border-color 240ms ease, box-shadow 240ms ease;
+}
+#buttonGroup > div.ui-in-view {
+  will-change: transform, opacity;
+}
+#buttonGroup > div:not(#cursorLabel):not(#cursorLabel2):not(#cursorLabel3)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(260px circle at var(--spot-x, 50%) var(--spot-y, 0%), rgba(99,235,209,.13), transparent 68%);
+  transition: opacity 260ms ease;
+}
+#buttonGroup > div:not(#cursorLabel):not(#cursorLabel2):not(#cursorLabel3):hover::after {
+  opacity: 1;
+}
+#buttonGroup > div:not(#cursorLabel):not(#cursorLabel2):not(#cursorLabel3):hover {
+  transform: translateY(-3px);
+}
+.buttonGroup button, .selectGroup button {
+  transition: transform 220ms var(--motion-ease), background 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+.buttonGroup button.selected, .selectGroup button.selected {
+  animation: ui-selected-pop 360ms var(--motion-ease);
+}
+@keyframes ui-selected-pop {
+  0% { transform: scale(.96); }
+  65% { transform: scale(1.035); }
+  100% { transform: scale(1); }
+}
+#simulator main {
+  background-size: 34px 34px, auto, auto;
+}
+.ledFrame {
+  transition: box-shadow 450ms var(--motion-ease), border-color 450ms ease, transform 450ms var(--motion-ease);
+}
+.ledFrame:hover {
+  transform: translateY(-2px);
+  border-color: rgba(128, 235, 213, .5);
+  box-shadow: 0 28px 70px rgba(0,0,0,.5), 0 0 38px rgba(46,196,171,.16);
+}
+#sidebar input[type="checkbox"], #sidebar input[type="range"] {
+  accent-color: var(--ui-accent, #42c7ad);
+}
+#sidebar textarea {
+  border: 1px solid var(--ui-border, rgba(151,184,197,.18));
+  border-radius: 10px;
+  background: rgba(5,14,21,.62);
+  color: var(--ui-text, #edf5f7);
+  padding: 10px;
+}
+#status {
+  color: var(--ui-muted, #a6bac2);
+  border-top: 1px solid var(--ui-border, rgba(151,184,197,.18));
+}
+@media (max-width: 768px) {
+  .ui-title-row { gap: 8px; }
+  .ui-lottie-mark { flex-basis: 34px; width: 34px; height: 34px; }
+  #buttonGroup > div:not(#cursorLabel):not(#cursorLabel2):not(#cursorLabel3):hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
