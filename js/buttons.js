@@ -1190,6 +1190,8 @@ function createDestinationButtons() {
         });
     }
 }
+let previousNextId = null;
+
 function createNextModeButtons() {
     const container = document.getElementById("nextModeButtons");
     container.innerHTML = "";
@@ -1213,6 +1215,9 @@ function createNextModeButtons() {
         langIndex = 0;
         nextId = null;
         clickTypeBtn = false;
+        const previousNextButton = container.querySelector("button.sub_selected");
+        if (previousNextButton) previousNextButton.classList.remove("sub_selected");
+        previousNextId = null;
         const subSelectedNext = container.querySelector("button.sub_selected");
         if (subSelectedNext) subSelectedNext.classList.remove("sub_selected");
         window.previousNextId = null;
@@ -1386,6 +1391,8 @@ function createNextModeButtons() {
         });
     }
 }
+let previousInformationId = null;
+
 function createInformationButtons() {
     const container = document.getElementById("informationButtons");
     container.innerHTML = "";
@@ -1407,6 +1414,9 @@ function createInformationButtons() {
         }
         informationId = null;
         clickTypeBtn = false;
+        const previousInformationButton = container.querySelector("button.sub_selected");
+        if (previousInformationButton) previousInformationButton.classList.remove("sub_selected");
+        previousInformationId = null;
         const subSelectedInformation = container.querySelector("button.sub_selected");
         if (subSelectedInformation) subSelectedInformation.classList.remove("sub_selected");
         window.previousInformationId = null;
@@ -1546,6 +1556,9 @@ function createInformationButtons() {
             }
             btn.addEventListener ("click", () => {
                 setSelected(container, btn);
+                const previousInformationButton = container.querySelector("button.sub_selected");
+                if (previousInformationButton) previousInformationButton.classList.remove("sub_selected");
+                previousInformationId = null;
                 informationId = info.id;
                 clickTypeBtn = false;
                 const informationLabel = document.getElementById("information");
