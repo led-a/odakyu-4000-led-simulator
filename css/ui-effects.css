@@ -539,3 +539,84 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     border: 2px solid #173f35;
   }
 }
+
+/* Motion-Primitives-inspired component polish, adapted to the existing vanilla UI. */
+[hidden] { display: none !important; }
+
+:root {
+  --ui-motion-fast: 110ms;
+  --ui-motion-base: 190ms;
+  --ui-motion-ease: cubic-bezier(.2, .8, .2, 1);
+  --ui-shadow-soft: 0 2px 8px rgba(28,45,38,.045), 0 12px 28px rgba(28,45,38,.035);
+  --ui-shadow-raised: 0 8px 22px rgba(28,45,38,.09), 0 2px 5px rgba(28,45,38,.04);
+}
+#buttonGroup { gap: 16px; }
+#buttonGroup > div:not(#cursorLabel):not(#cursorLabel2):not(#cursorLabel3) {
+  padding: 15px;
+  border-radius: 15px;
+  box-shadow: var(--ui-shadow-soft);
+  transition: transform 260ms var(--ui-motion-ease), border-color 220ms ease, box-shadow 220ms ease;
+}
+#buttonGroup > div:not(#cursorLabel):not(#cursorLabel2):not(#cursorLabel3):hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ui-shadow-raised);
+}
+#buttonGroup > div:not(#cursorLabel):not(#cursorLabel2):not(#cursorLabel3)::after {
+  opacity: 0;
+  background: radial-gradient(240px circle at var(--spot-x, 50%) var(--spot-y, 0%), rgba(57,123,112,.075), transparent 72%);
+  transition: opacity 240ms ease;
+}
+#buttonGroup > div:not(#cursorLabel):not(#cursorLabel2):not(#cursorLabel3):hover::after { opacity: 1; }
+.displayLabel { margin-bottom: 11px; letter-spacing: .025em; }
+.buttonGroup, .selectGroup { gap: 9px; padding: 9px; border-radius: 11px; }
+.buttonGroup button, .selectGroup button, #sidebar button {
+  min-height: 42px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 500;
+  transform-origin: center;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--ui-motion-base) ease, border-color var(--ui-motion-base) ease,
+    color var(--ui-motion-base) ease, box-shadow var(--ui-motion-base) ease,
+    transform var(--ui-motion-fast) var(--ui-motion-ease);
+}
+#sidebar button:not(:disabled):hover { transform: translateY(-1px); }
+#sidebar button:not(:disabled):active {
+  transform: translateY(1px) scale(.975);
+  box-shadow: 0 1px 2px rgba(28,45,38,.08);
+}
+.buttonGroup button.selected, .selectGroup button.selected {
+  font-weight: 650;
+  box-shadow: 0 1px 2px rgba(28,45,38,.08), 0 0 0 1px rgba(57,123,112,.10);
+}
+.buttonGroup button.sub_selected { border-style: dashed; }
+.groupHeader {
+  min-height: 44px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 120ms ease;
+}
+.groupHeader:active { transform: scale(.985); }
+#verticalSlide, #animation, #ledAgingGroup, #scroll, #explanation, #referenceSite, #setTime {
+  border-radius: 14px;
+  box-shadow: var(--ui-shadow-soft);
+}
+#verticalSlide, #animation, #ledAgingGroup, #scroll, #setTime { padding: 14px; }
+.ledFrame { border-radius: 16px; transition: box-shadow 320ms ease, transform 320ms var(--ui-motion-ease); }
+#status { padding: 8px 14px; font-size: 12px; letter-spacing: .015em; }
+@media (min-width: 769px) {
+  #buttonGroup { gap: 18px; }
+  #buttonGroup > div:not(#cursorLabel):not(#cursorLabel2):not(#cursorLabel3) { padding: 17px; }
+}
+@media (max-width: 768px) {
+  #buttonGroup { gap: 11px; }
+  #buttonGroup > div:not(#cursorLabel):not(#cursorLabel2):not(#cursorLabel3) { padding: 11px; border-radius: 12px; }
+  .buttonGroup, .selectGroup { gap: 7px; padding: 7px; }
+  .buttonGroup button, .selectGroup button, #sidebar button { min-height: 40px; padding: 9px 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #buttonGroup > div, #sidebar button, .groupHeader, .ledFrame {
+    transition: none !important;
+    transform: none !important;
+  }
+}
