@@ -1,4 +1,4 @@
-import { animate, inView, stagger } from "https://cdn.jsdelivr.net/npm/motion@12.23.24/+esm";
+import { animate, inView } from "https://cdn.jsdelivr.net/npm/motion@12.23.24/+esm";
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -32,13 +32,12 @@ function setupMotion() {
   }
 
   if ("IntersectionObserver" in window) {
-    inView(groups, elements => {
-      animate(elements, { opacity: [0, 1], y: [14, 0] }, {
+    inView(groups, element => {
+      animate(element, { opacity: [0, 1], y: [14, 0] }, {
         duration: .48,
-        delay: stagger(.055),
         easing: [0.22, 1, 0.36, 1]
       });
-      elements.forEach(element => element.classList.add("ui-in-view"));
+      element.classList.add("ui-in-view");
     }, { amount: .12 });
   } else {
     groups.forEach(group => group.classList.add("ui-in-view"));
