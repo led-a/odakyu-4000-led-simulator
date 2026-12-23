@@ -476,8 +476,7 @@ function createTypeButtons() {
                 }
                 if (!isSpecialType && previousNextId !== null && nextId === null) {
                     const previousNextButton = [...nextButtons].find(button =>
-                        getItem("next", previousNextId)?.id === previousNextId &&
-                        button.textContent.trim() === getName("next", previousNextId)
+                        button.dataset.nextId === String(previousNextId)
                     );
                     if (previousNextButton && !previousNextButton.disabled) {
                         nextId = previousNextId;
@@ -489,7 +488,7 @@ function createTypeButtons() {
                 }
                 if (!isSpecialType && previousInformationId !== null && informationId === null) {
                     const previousInformationButton = [...informationButtons].find(button =>
-                        button.textContent.trim() === getName("information", previousInformationId)
+                        button.dataset.informationId === String(previousInformationId)
                     );
                     if (previousInformationButton && !previousInformationButton.disabled) {
                         informationId = previousInformationId;
@@ -1292,6 +1291,7 @@ function createNextModeButtons() {
             if (group.name === "無表示" || group.id === "__ungrouped__") {
                 group.items.forEach(item => {
                     const btn = document.createElement("button");
+                    btn.dataset.nextId = item.id;
                     if (item.id === nextId) {
                         btn.classList.add("selected");
                     } else if (item.id === previousNextId) {
@@ -1338,6 +1338,7 @@ function createNextModeButtons() {
             container.appendChild(groupContainer);
             group.items.forEach(item => {
                 const btn = document.createElement("button");
+                    btn.dataset.nextId = item.id;
                 if (item.id === nextId) {
                     btn.classList.add("selected");
                 } else if (item.id === previousNextId) {
@@ -1397,8 +1398,11 @@ function createNextModeButtons() {
         const category = getCategory("next");
         category?.items.forEach(item => {
             const btn = document.createElement("button");
+                    btn.dataset.nextId = item.id;
             if (item.id === nextId) {
                 btn.classList.add("selected");
+            } else if (item.id === previousNextId) {
+                btn.classList.add("sub_selected");
             }
             const label =
                 item.view?.normal?.ja?.name ??
@@ -1472,6 +1476,7 @@ function createInformationButtons() {
             if (group.name === "無表示" || group.id === "__ungrouped__") {
                 group.items.forEach(info => {
                     const btn = document.createElement("button");
+                    btn.dataset.informationId = info.id;
                     if (info.id === informationId) {
                         btn.classList.add("selected");
                     } else if (info.id === previousInformationId) {
@@ -1522,6 +1527,7 @@ function createInformationButtons() {
             container.appendChild(groupContainer);
             group.items.forEach(info => {
                 const btn = document.createElement("button");
+                    btn.dataset.informationId = info.id;
                 if (info.id === informationId) {
                     btn.classList.add("selected");
                 } else if (info.id === previousInformationId) {
@@ -1572,8 +1578,11 @@ function createInformationButtons() {
         const category = getCategory("information");
         category?.items.forEach(info => {
             const btn = document.createElement("button");
+                    btn.dataset.informationId = info.id;
             if (info.id === informationId) {
                 btn.classList.add("selected");
+            } else if (info.id === previousInformationId) {
+                btn.classList.add("sub_selected");
             }
             const label =
                 info.view?.full?.ja?.name ??
