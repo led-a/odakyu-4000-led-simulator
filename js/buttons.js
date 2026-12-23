@@ -456,7 +456,49 @@ function createTypeButtons() {
                             `「${label}」の案内を表示しません。`
                         );
                     }
-                })
+                });
+                const selectedNext = document.querySelector("#nextModeButtons button.selected");
+                const selectedInformation = document.querySelector("#informationButtons button.selected");
+                if (selectedNext?.disabled) {
+                    previousNextId = nextId;
+                    selectedNext.classList.remove("selected");
+                    selectedNext.classList.add("sub_selected");
+                    nextId = null;
+                    displayMode = "normal";
+                    document.getElementById("nextMode").textContent = "次駅:なし";
+                }
+                if (selectedInformation?.disabled) {
+                    previousInformationId = informationId;
+                    selectedInformation.classList.remove("selected");
+                    selectedInformation.classList.add("sub_selected");
+                    informationId = null;
+                    document.getElementById("information").textContent = "案内:なし";
+                }
+                if (!isSpecialType && previousNextId !== null && nextId === null) {
+                    const previousNextButton = [...nextButtons].find(button =>
+                        getItem("next", previousNextId)?.id === previousNextId &&
+                        button.textContent.trim() === getName("next", previousNextId)
+                    );
+                    if (previousNextButton && !previousNextButton.disabled) {
+                        nextId = previousNextId;
+                        previousNextButton.classList.remove("sub_selected");
+                        previousNextButton.classList.add("selected");
+                        document.getElementById("nextMode").textContent = "次駅:" + getName("next", nextId);
+                        previousNextId = null;
+                    }
+                }
+                if (!isSpecialType && previousInformationId !== null && informationId === null) {
+                    const previousInformationButton = [...informationButtons].find(button =>
+                        button.textContent.trim() === getName("information", previousInformationId)
+                    );
+                    if (previousInformationButton && !previousInformationButton.disabled) {
+                        informationId = previousInformationId;
+                        previousInformationButton.classList.remove("sub_selected");
+                        previousInformationButton.classList.add("selected");
+                        document.getElementById("information").textContent = "案内:" + getName("information", informationId);
+                        previousInformationId = null;
+                    }
+                }
                 const selectedDestination = document.querySelector("#destinationButtons button.selected");
                 const selectedCarNumber = document.querySelector("#carNumberButtons button.selected");
                 if (selectedDestination?.disabled) {
@@ -1216,7 +1258,7 @@ function createNextModeButtons() {
         clickTypeBtn = false;
         const subSelectedNext = container.querySelector("button.sub_selected");
         if (subSelectedNext) subSelectedNext.classList.remove("sub_selected");
-        window.previousNextId = null;
+        previousNextId = null;
         const nextModeLabel = document.getElementById("nextMode");
         nextModeLabel.textContent = "次駅:なし"
         frame = 0;
@@ -1252,7 +1294,7 @@ function createNextModeButtons() {
                     const btn = document.createElement("button");
                     if (item.id === nextId) {
                         btn.classList.add("selected");
-                    } else if (item.id === window.previousNextId) {
+                    } else if (item.id === previousNextId) {
                         btn.classList.add("sub_selected");
                     }
                     const label =
@@ -1265,7 +1307,7 @@ function createNextModeButtons() {
                         setSelected(container, btn);
                         const subSelectedNext = container.querySelector("button.sub_selected");
                         if (subSelectedNext) subSelectedNext.classList.remove("sub_selected");
-                        window.previousNextId = null;
+                        previousNextId = null;
                         nextId = item.id;
                         clickTypeBtn = false;
                         const nextModeLabel = document.getElementById("nextMode");
@@ -1298,7 +1340,7 @@ function createNextModeButtons() {
                 const btn = document.createElement("button");
                 if (item.id === nextId) {
                     btn.classList.add("selected");
-                } else if (item.id === window.previousNextId) {
+                } else if (item.id === previousNextId) {
                     btn.classList.add("sub_selected");
                 }
                 const label =
@@ -1314,7 +1356,7 @@ function createNextModeButtons() {
                     setSelected(container, btn);
                     const subSelectedNext = container.querySelector("button.sub_selected");
                     if (subSelectedNext) subSelectedNext.classList.remove("sub_selected");
-                    window.previousNextId = null;
+                    previousNextId = null;
                     displayMode = "next";
                     langIndex = 0;
                     nextId = item.id;
@@ -1373,7 +1415,7 @@ function createNextModeButtons() {
                 setSelected(container, btn);
                 const subSelectedNext = container.querySelector("button.sub_selected");
                 if (subSelectedNext) subSelectedNext.classList.remove("sub_selected");
-                window.previousNextId = null;
+                previousNextId = null;
                 displayMode = "next";
                 langIndex = 0;
                 nextId = item.id;
@@ -1415,7 +1457,7 @@ function createInformationButtons() {
         clickTypeBtn = false;
         const subSelectedInformation = container.querySelector("button.sub_selected");
         if (subSelectedInformation) subSelectedInformation.classList.remove("sub_selected");
-        window.previousInformationId = null;
+        previousInformationId = null;
         const informationLabel = document.getElementById("information");
         informationLabel.textContent = "案内:なし"
         frame = 0;
@@ -1432,7 +1474,7 @@ function createInformationButtons() {
                     const btn = document.createElement("button");
                     if (info.id === informationId) {
                         btn.classList.add("selected");
-                    } else if (info.id === window.previousInformationId) {
+                    } else if (info.id === previousInformationId) {
                         btn.classList.add("sub_selected");
                     }
                     const label =
@@ -1449,7 +1491,7 @@ function createInformationButtons() {
                         setSelected(container, btn);
                         const subSelectedInformation = container.querySelector("button.sub_selected");
                         if (subSelectedInformation) subSelectedInformation.classList.remove("sub_selected");
-                        window.previousInformationId = null;
+                        previousInformationId = null;
                         informationId = info.id;
                         clickTypeBtn = false;
                         const informationLabel = document.getElementById("information");
@@ -1482,7 +1524,7 @@ function createInformationButtons() {
                 const btn = document.createElement("button");
                 if (info.id === informationId) {
                     btn.classList.add("selected");
-                } else if (info.id === window.previousInformationId) {
+                } else if (info.id === previousInformationId) {
                     btn.classList.add("sub_selected");
                 }
                 const label =
@@ -1510,7 +1552,7 @@ function createInformationButtons() {
                     setSelected(container, btn);
                     const subSelectedInformation = container.querySelector("button.sub_selected");
                     if (subSelectedInformation) subSelectedInformation.classList.remove("sub_selected");
-                    window.previousInformationId = null;
+                    previousInformationId = null;
                     informationId = info.id;
                     clickTypeBtn = false;
                     const informationLabel = document.getElementById("information");
