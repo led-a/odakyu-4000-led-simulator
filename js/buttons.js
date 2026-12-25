@@ -118,6 +118,71 @@ function createTypeButtons() {
                 );
             }
         })
+        // 種別なしに戻したら、種別による次駅・案内の無効化を解除する。
+        // 次駅自体に表示データがないボタンは、従来どおり disabled を維持する。
+        const nextButtons = document.querySelectorAll("#nextModeButtons button");
+        nextButtons.forEach(nextBtn => {
+            const hasNoNextData = nextBtn.dataset.noNextData === "true";
+            nextBtn.disabled = hasNoNextData;
+            setButtonDisabled(
+                nextBtn,
+                hasNoNextData,
+                hasNoNextData
+                    ? `「${nextBtn.textContent.trim()}」の表示データはありません。`
+                    : ""
+            );
+            nextBtn.classList.remove("sub_selected");
+        });
+
+        const restoreNextButton = previousNextId === null
+            ? null
+            : [...nextButtons].find(button =>
+                button.dataset.nextId === String(previousNextId)
+            );
+        if (restoreNextButton && !restoreNextButton.disabled) {
+            nextId = previousNextId;
+            displayMode = "next";
+            langIndex = 0;
+            restoreNextButton.classList.add("selected");
+            const nextModeLabel = document.getElementById("nextMode");
+            if (nextModeLabel) {
+                nextModeLabel.textContent = "次駅:" + getName("next", nextId);
+            }
+            previousNextId = null;
+        } else if (previousNextId !== null) {
+            previousNextId = null;
+        }
+
+        // 案内ボタンも種別による disabled と sub_selected を解除し、選択を復元する。
+        const informationButtons = document.querySelectorAll("#informationButtons button");
+        informationButtons.forEach(informationBtn => {
+            informationBtn.disabled = false;
+            setButtonDisabled(informationBtn, false);
+            informationBtn.classList.remove("sub_selected");
+        });
+
+        const restoreInformationButton = previousInformationId === null
+            ? null
+            : [...informationButtons].find(button =>
+                button.dataset.informationId === String(previousInformationId)
+            );
+        if (restoreInformationButton) {
+            informationId = previousInformationId;
+            restoreInformationButton.classList.add("selected");
+            const informationLabel = document.getElementById("information");
+            if (informationLabel) {
+                informationLabel.textContent =
+                    "案内:" + getName("information", informationId);
+            }
+            previousInformationId = null;
+        } else if (previousInformationId !== null) {
+            previousInformationId = null;
+        }
+
+        if (typeof updateDestinationViewError === "function") {
+            updateDestinationViewError(destinationId, nextId);
+        }
+
         render();
         startRenderLoop();
     });
