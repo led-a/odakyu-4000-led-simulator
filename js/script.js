@@ -1414,13 +1414,22 @@ informationButtons.addEventListener("mouseleave", () => {
 });
 
 function setButtonDisabled(btn, disabled, message = "") {
-    const cursorLabel = document.getElementById("cursorLabel");
+    if (!btn) return;
+
+    // disabled 状態に応じた最新のメッセージを保持し、イベントは一度だけ登録する。
+    btn.dataset.disabledMessage = disabled ? message : "";
+
+    if (btn.dataset.disabledTooltipInitialized === "true") return;
+    btn.dataset.disabledTooltipInitialized = "true";
 
     btn.addEventListener("mouseenter", () => {
-        cursorLabel.textContent = disabled ? message : "";
+        const cursorLabel = document.getElementById("cursorLabel");
+        if (!cursorLabel) return;
+        cursorLabel.textContent = btn.disabled ? (btn.dataset.disabledMessage || "") : "";
     });
 
     btn.addEventListener("mouseleave", () => {
-        cursorLabel.textContent = "";
+        const cursorLabel = document.getElementById("cursorLabel");
+        if (cursorLabel) cursorLabel.textContent = "";
     });
 }
